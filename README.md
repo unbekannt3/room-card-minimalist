@@ -95,7 +95,7 @@ The visual editor is fully supported. Below is the YAML reference.
 | `double_tap_action`            | object  | `none`     | Action on double-tap                                                                                                                   |
 | `use_template_color_for_title` | boolean | `false`    | Use preset color for room name                                                                                                         |
 | `compact`                      | boolean | `false`    | Smaller icon and card height, fits 3 grid rows instead of 4. See [Compact Layout](#compact-layout)                                     |
-| `entities_reverse_order`       | boolean | `false`    | Align entity indicators to bottom                                                                                                      |
+| `entities_reverse_order`       | boolean | `false`    | Align entity indicators to bottom. With fewer than 4 indicators the room name uses the free space above them                           |
 | `entities_two_columns`         | boolean | `false`    | **Advanced.** Render entities in two columns (up to 8 candidates per column, 4 visible each). See [Two Columns](#two-columns-advanced) |
 | `entities`                     | list    | —          | Entity state indicators. See [Entity States](#entity-states)                                                                           |
 | `show_glow`                    | boolean | `false`    | Enable glowing border. See [Glow](#glow)                                                                                               |

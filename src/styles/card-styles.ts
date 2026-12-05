@@ -209,6 +209,14 @@ export const cardStyles = css`
 		margin-bottom: 6px;
 	}
 
+	/* Bottom-aligned states leave the top of the state column empty, so the
+	   name extends over it (state columns are 8px apart) */
+	.primary.primary-wide {
+		margin-right: calc(
+			-1 * (var(--state-columns) * var(--state-item-size) + (var(--state-columns) - 1) * 8px)
+		);
+	}
+
 	.secondary {
 		font-weight: var(--card-secondary-font-weight);
 		font-size: var(--card-secondary-font-size);

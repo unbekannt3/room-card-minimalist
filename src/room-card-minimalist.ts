@@ -362,6 +362,15 @@ export class RoomCard extends LitElement {
 			innerEntities = [...innerEntities].reverse();
 		}
 
+		// With bottom-aligned states and fewer than 4 per column the top of the
+		// state column stays empty, so the room name may run into that space
+		const stateColumns = innerEntities.length > 0 ? 2 : 1;
+		const tallestColumn = Math.max(outerEntities.length, innerEntities.length);
+		const wideName =
+			this._config.entities_reverse_order &&
+			tallestColumn > 0 &&
+			tallestColumn < MAX_ENTITIES;
+
 		const backgroundCircleColor = this._getValueRawOrTemplate(
 			this._config.background_circle_color
 		);
@@ -446,7 +455,11 @@ export class RoomCard extends LitElement {
 				<div class="container">
 					<div class="content-main">
 						<div class="text-content">
-							<span class="primary" style="color: ${titleColor}"
+							<span
+								class="primary ${wideName ? 'primary-wide' : ''}"
+								style="color: ${titleColor};${
+									wideName ? ` --state-columns: ${stateColumns};` : ''
+								}"
 								>${this._config.name}</span
 							>
 							${this._renderSecondary(

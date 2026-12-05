@@ -63,6 +63,10 @@
 					{
 						"path": "dist/room-card-minimalist.js",
 						"label": "Room Card Minimalist"
+					},
+					{
+						"path": "dist/room-card-minimalist.zip",
+						"label": "Room Card Minimalist (Marketplace ZIP)"
 					}
 				]
 			}

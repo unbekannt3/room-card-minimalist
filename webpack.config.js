@@ -1,5 +1,5 @@
 const path = require('path');
-const TerserPlugin = require('terser-webpack-plugin');
+const { EsbuildPlugin } = require('esbuild-loader');
 
 module.exports = (env, argv) => {
 	const isProduction = argv.mode === 'production';
@@ -26,107 +26,12 @@ module.exports = (env, argv) => {
 		module: {
 			rules: [
 				{
-					test: /\.ts$/,
-					use: [
-						{
-							loader: 'babel-loader',
-							options: {
-								presets: [
-									[
-										'@babel/preset-env',
-										{
-											targets: {
-												browsers: ['> 1%', 'last 2 versions'],
-											},
-										},
-									],
-								],
-								plugins: [
-									[
-										'babel-plugin-template-html-minifier',
-										{
-											modules: {
-												'lit-element': ['html', 'css'],
-												lit: ['html', 'css'],
-											},
-											htmlMinifier: {
-												caseSensitive: true,
-												collapseWhitespace: true,
-												conservativeCollapse: true,
-												minifyCSS: true,
-												minifyJS: false,
-												removeAttributeQuotes: false,
-												removeComments: true,
-												removeEmptyAttributes: true,
-												removeOptionalTags: false,
-												removeRedundantAttributes: true,
-												removeScriptTypeAttributes: false,
-												removeStyleLinkTypeAttributes: false,
-												sortAttributes: false,
-												sortClassName: false,
-											},
-											logOnFailure: true,
-										},
-									],
-								],
-							},
-						},
-						{
-							loader: 'ts-loader',
-							options: {
-								transpileOnly: true,
-							},
-						},
-					],
-					exclude: /node_modules/,
-				},
-				{
-					test: /\.js$/,
-					use: [
-						{
-							loader: 'babel-loader',
-							options: {
-								presets: [
-									[
-										'@babel/preset-env',
-										{
-											targets: {
-												browsers: ['> 1%', 'last 2 versions'],
-											},
-										},
-									],
-								],
-								plugins: [
-									[
-										'babel-plugin-template-html-minifier',
-										{
-											modules: {
-												'lit-element': ['html', 'css'],
-												lit: ['html', 'css'],
-											},
-											htmlMinifier: {
-												caseSensitive: true,
-												collapseWhitespace: true,
-												conservativeCollapse: true,
-												minifyCSS: true,
-												minifyJS: false,
-												removeAttributeQuotes: false,
-												removeComments: true,
-												removeEmptyAttributes: true,
-												removeOptionalTags: false,
-												removeRedundantAttributes: true,
-												removeScriptTypeAttributes: false,
-												removeStyleLinkTypeAttributes: false,
-												sortAttributes: false,
-												sortClassName: false,
-											},
-											logOnFailure: true,
-										},
-									],
-								],
-							},
-						},
-					],
+					// esbuild reads experimentalDecorators/useDefineForClassFields from tsconfig.json
+					test: /\.[jt]s$/,
+					loader: 'esbuild-loader',
+					options: {
+						target: 'es2020',
+					},
 					exclude: /node_modules/,
 				},
 			],
@@ -135,17 +40,10 @@ module.exports = (env, argv) => {
 			minimize: isProduction,
 			splitChunks: false,
 			minimizer: [
-				new TerserPlugin({
-					terserOptions: {
-						compress: {
-							drop_console: isProduction,
-							drop_debugger: isProduction,
-						},
-						format: {
-							comments: false,
-						},
-					},
-					extractComments: false,
+				new EsbuildPlugin({
+					target: 'es2020',
+					legalComments: 'none',
+					drop: isProduction ? ['console', 'debugger'] : [],
 				}),
 			],
 		},

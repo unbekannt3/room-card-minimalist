@@ -36,10 +36,10 @@
 						{ "type": "i18n", "section": "🌐 Translations" },
 						{ "type": "docs", "section": "Other" },
 						{ "type": "style", "section": "Other" },
-						{ "type": "chore", "section": "Other" },
-						{ "type": "ci", "section": "Other" },
-						{ "type": "test", "section": "Other" },
-						{ "type": "build", "section": "Other" }
+						{ "type": "chore", "hidden": true, "effect": "hidden" },
+						{ "type": "ci", "hidden": true, "effect": "hidden" },
+						{ "type": "test", "hidden": true, "effect": "hidden" },
+						{ "type": "build", "hidden": true, "effect": "hidden" }
 					]
 				}
 			}

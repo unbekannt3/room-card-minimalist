@@ -103,12 +103,10 @@ export function applyEntityTemplates(
 	// Handle multi-state entities (unified for all types including climate)
 	if (isMultiStateItem(item) && currentEntityState) {
 		const stateTemplate = standardItem[`template_${currentEntityState}`] as
-			| ColorTemplateName
-			| undefined;
+			ColorTemplateName | undefined;
 		const stateColor = standardItem[`color_${currentEntityState}`] as string | undefined;
 		const stateBackgroundColor = standardItem[`background_color_${currentEntityState}`] as
-			| string
-			| undefined;
+			string | undefined;
 
 		return applyColorTemplate(stateTemplate, {
 			icon_color: stateColor,
@@ -119,12 +117,10 @@ export function applyEntityTemplates(
 	// Legacy climate handling (when multi-state is not enabled)
 	if (isClimateEntityId(standardItem.entity) && currentHvacMode) {
 		const modeTemplate = standardItem[`template_${currentHvacMode}`] as
-			| ColorTemplateName
-			| undefined;
+			ColorTemplateName | undefined;
 		const modeColor = standardItem[`color_${currentHvacMode}`] as string | undefined;
 		const modeBackgroundColor = standardItem[`background_color_${currentHvacMode}`] as
-			| string
-			| undefined;
+			string | undefined;
 
 		return applyColorTemplate(modeTemplate, {
 			icon_color: modeColor,
@@ -184,8 +180,7 @@ export function getFinalColors(
 		const entityItem = item as StandardEntityConfig;
 		if (entityItem.use_light_color && isOn) {
 			const entityState = getEntityState(hass, entityItem.entity) as
-				| HassEntity<LightEntityAttributes>
-				| undefined;
+				HassEntity<LightEntityAttributes> | undefined;
 			if (entityState?.attributes?.rgb_color) {
 				const lightColors = getLightColors(entityState.attributes.rgb_color);
 				iconColor = lightColors.iconColor;
@@ -264,9 +259,9 @@ export function renderEntityItem(
 			@touchend=${isClickable ? handlers?.onTouchEnd : null}
 			@contextmenu=${isClickable ? handlers?.onContextMenu : null}
 			tabindex="${isClickable ? '0' : '-1'}"
-			class="state-item ${isClickable ? 'clickable' : 'non-clickable'} ${hasValue
-				? 'has-value'
-				: ''}"
+			class="state-item ${isClickable ? 'clickable' : 'non-clickable'} ${
+				hasValue ? 'has-value' : ''
+			}"
 			style="background-color: ${backgroundColor}"
 		>
 			<ha-icon
@@ -274,9 +269,13 @@ export function renderEntityItem(
 				.icon=${icon}
 				style="color: ${iconColor}"
 			></ha-icon>
-			${hasValue
-				? html`<span class="state-value" style="color: ${iconColor}">${displayValue}</span>`
-				: nothing}
+			${
+				hasValue
+					? html`<span class="state-value" style="color: ${iconColor}"
+							>${displayValue}</span
+						>`
+					: nothing
+			}
 		</div>
 	`;
 }

@@ -557,17 +557,19 @@ export class RoomCardEditor extends LitElement {
 						<span class="entity-title">
 							${this._getEntityDisplayName(entity, entity_idx)}
 						</span>
-						${entity.visibility_condition
-							? html`<ha-icon
-									.icon=${'mdi:eye-check-outline'}
-									style="--mdc-icon-size: 16px; color: var(--secondary-text-color); margin-left: 4px;"
-									title="${localize(
-										this.hass,
-										'has_visibility_condition',
-										'Has visibility condition'
-									)}"
-								></ha-icon>`
-							: ''}
+						${
+							entity.visibility_condition
+								? html`<ha-icon
+										.icon=${'mdi:eye-check-outline'}
+										style="--mdc-icon-size: 16px; color: var(--secondary-text-color); margin-left: 4px;"
+										title="${localize(
+											this.hass,
+											'has_visibility_condition',
+											'Has visibility condition'
+										)}"
+									></ha-icon>`
+								: ''
+						}
 					</div>
 					<div class="entity-controls">
 						<button
@@ -644,25 +646,27 @@ export class RoomCardEditor extends LitElement {
 							'Outer Column (up to 8 candidates, 4 visible)'
 						)}
 					</p>
-					${outerFull
-						? html`<button type="button" class="add-btn" disabled>
-								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
-									this.hass,
-									'add_state',
-									'Add State'
-								)}
-							</button>`
-						: html`<button
-								type="button"
-								class="add-btn"
-								@click=${() => this._addEntityState('outer')}
-							>
-								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
-									this.hass,
-									'add_state',
-									'Add State'
-								)}
-							</button>`}
+					${
+						outerFull
+							? html`<button type="button" class="add-btn" disabled>
+									<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
+										this.hass,
+										'add_state',
+										'Add State'
+									)}
+								</button>`
+							: html`<button
+									type="button"
+									class="add-btn"
+									@click=${() => this._addEntityState('outer')}
+								>
+									<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
+										this.hass,
+										'add_state',
+										'Add State'
+									)}
+								</button>`
+					}
 				</div>
 				<p class="column-group-hint">
 					${localize(
@@ -682,25 +686,27 @@ export class RoomCardEditor extends LitElement {
 							'Inner Column (up to 8 candidates, 4 visible)'
 						)}
 					</p>
-					${innerFull
-						? html`<button type="button" class="add-btn" disabled>
-								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
-									this.hass,
-									'add_state',
-									'Add State'
-								)}
-							</button>`
-						: html`<button
-								type="button"
-								class="add-btn"
-								@click=${() => this._addEntityState('inner')}
-							>
-								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
-									this.hass,
-									'add_state',
-									'Add State'
-								)}
-							</button>`}
+					${
+						innerFull
+							? html`<button type="button" class="add-btn" disabled>
+									<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
+										this.hass,
+										'add_state',
+										'Add State'
+									)}
+								</button>`
+							: html`<button
+									type="button"
+									class="add-btn"
+									@click=${() => this._addEntityState('inner')}
+								>
+									<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
+										this.hass,
+										'add_state',
+										'Add State'
+									)}
+								</button>`
+					}
 				</div>
 				<p class="column-group-hint">
 					${localize(
@@ -733,49 +739,53 @@ export class RoomCardEditor extends LitElement {
 
 			<div style="display: flex;justify-content: space-between; margin-top: 20px;">
 				<p>${localize(this.hass, 'states', 'States')}</p>
-				${this._config.entities_two_columns
-					? ''
-					: (this._config.entities?.length || 0) >= MAX_CONFIGURABLE_ENTITIES
-						? html`<button
-								type="button"
-								class="add-btn"
-								disabled
-								title="${localize(
-									this.hass,
-									'maximum_states_reached',
-									'Maximum 4 states reached'
-								)}"
-							>
-								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
-									this.hass,
-									'add_state',
-									'Add State'
-								)}
-							</button>`
-						: html`<button
-								type="button"
-								class="add-btn"
-								@click=${() => this._addEntityState('outer')}
-							>
-								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
-									this.hass,
-									'add_state',
-									'Add State'
-								)}
-							</button>`}
+				${
+					this._config.entities_two_columns
+						? ''
+						: (this._config.entities?.length || 0) >= MAX_CONFIGURABLE_ENTITIES
+							? html`<button
+									type="button"
+									class="add-btn"
+									disabled
+									title="${localize(
+										this.hass,
+										'maximum_states_reached',
+										'Maximum 4 states reached'
+									)}"
+								>
+									<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
+										this.hass,
+										'add_state',
+										'Add State'
+									)}
+								</button>`
+							: html`<button
+									type="button"
+									class="add-btn"
+									@click=${() => this._addEntityState('outer')}
+								>
+									<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
+										this.hass,
+										'add_state',
+										'Add State'
+									)}
+								</button>`
+				}
 			</div>
 			<p style="margin: 0 0 8px; font-size: 12px; color: var(--secondary-text-color);">
-				${this._config?.entities_two_columns
-					? localize(
-							this.hass,
-							'visibility_hint_two_columns',
-							'Up to 8 candidate entities per column (16 total). The first 4 visible entities of each column are displayed on the card. Use visibility conditions to control which entities are shown.'
-						)
-					: localize(
-							this.hass,
-							'visibility_hint',
-							'Only the first 4 visible entities are displayed. Use visibility conditions to control which entities are shown.'
-						)}
+				${
+					this._config?.entities_two_columns
+						? localize(
+								this.hass,
+								'visibility_hint_two_columns',
+								'Up to 8 candidate entities per column (16 total). The first 4 visible entities of each column are displayed on the card. Use visibility conditions to control which entities are shown.'
+							)
+						: localize(
+								this.hass,
+								'visibility_hint',
+								'Only the first 4 visible entities are displayed. Use visibility conditions to control which entities are shown.'
+							)
+				}
 			</p>
 
 			${this._renderEntities()}

@@ -26,6 +26,7 @@
 	"tertiary_entity": "Tertiärinfo-Entität (für Aktionen)",
 	"tertiary_allow_html": "HTML in Tertiärinfo erlauben",
 	"use_template_color_for_tertiary": "Vorlagenfarbe für Tertiärinfo verwenden",
+	"compact": "Kompaktes Layout — kleineres Icon und geringere Kartenhöhe, passt in 3 statt 4 Zeilen",
 	"entities_reverse_order": "Zustände nach unten ausrichten",
 	"entities_two_columns": "Zwei Spalten (Erweitert) — bis zu 8 Icons. Warnung: zweite Spalte verbraucht ca. 25% der Kartenbreite. Wenig Platz für Raumname und Zusatz-/Tertiärinfo, lange Namen werden abgeschnitten. Auf schmalen Dashboard-Spalten (vor allem auf mobilen Geräten) wird das Layout unvorhersehbar.",
 	"secondary": "Zusatzinfo",

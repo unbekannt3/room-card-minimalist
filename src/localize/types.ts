@@ -52,6 +52,7 @@ export interface Translations {
 	tertiary_allow_html: string;
 	entities_reverse_order: string;
 	entities_two_columns: string;
+	compact: string;
 	secondary: string;
 	secondary_color: string;
 	secondary_entity: string;

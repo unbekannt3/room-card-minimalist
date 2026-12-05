@@ -26,6 +26,7 @@
 	"tertiary_entity": "Tertiary Info Entity (for actions)",
 	"tertiary_allow_html": "Allow HTML in Tertiary Info",
 	"use_template_color_for_tertiary": "Use Preset Color for Tertiary",
+	"compact": "Compact Layout — smaller icon and card height, fits 3 rows instead of 4",
 	"entities_reverse_order": "Align Entities from Bottom-Up",
 	"entities_two_columns": "Two Columns (Advanced) — up to 8 icons. Warning: the second column takes ~25% of the card width. Little room left for the room name and secondary/tertiary text, long names will be truncated. Layout becomes unpredictable on narrow dashboard columns (especially mobile).",
 	"secondary": "Secondary Info",

@@ -87,10 +87,10 @@ export class RoomCard extends LitElement {
 
 	/**
 	 * Card size for Home Assistant masonry layout
-	 * Returns 4 (4 * 50px = 200px)
+	 * Returns 4 (4 * 50px = 200px), 3 in compact layout
 	 */
 	getCardSize(): number {
-		return 4;
+		return this._config?.compact ? 3 : 4;
 	}
 
 	/**
@@ -104,13 +104,17 @@ export class RoomCard extends LitElement {
 		min_rows: number;
 		max_rows: number;
 	} {
+		// Compact only saves height. It keeps the default width so two cards
+		// still fill a row and text, icon and states keep enough room on mobile
+		const compact = Boolean(this._config?.compact);
+
 		return {
 			columns: 6,
 			min_columns: 6,
 			max_columns: 12,
-			rows: 4,
-			min_rows: 4,
-			max_rows: 4,
+			rows: compact ? 3 : 4,
+			min_rows: compact ? 3 : 4,
+			max_rows: compact ? 3 : 4,
 		};
 	}
 
@@ -192,6 +196,9 @@ export class RoomCard extends LitElement {
 		if (this.hass) {
 			this._templateService.setHass(this.hass);
 		}
+		// Card dimensions live on the host element, so the compact layout is
+		// driven by an attribute rather than a class inside the shadow root
+		this.toggleAttribute('compact', Boolean(this._config?.compact));
 	}
 
 	/**
@@ -426,12 +433,14 @@ export class RoomCard extends LitElement {
 				@touchend=${cardHandlers?.onTouchEnd}
 				@contextmenu=${cardHandlers?.onContextMenu}
 				.config=${this._config}
-				class="${isCardClickable ? 'clickable' : 'non-clickable'}${shouldGlow
-					? ' glow'
-					: ''}"
-				style=${shouldGlow
-					? `${glowColor ? `--glow-color: ${glowColor};` : ''}--glow-intensity: ${this._config.glow_intensity}`
-					: ''}
+				class="${isCardClickable ? 'clickable' : 'non-clickable'}${
+					shouldGlow ? ' glow' : ''
+				}"
+				style=${
+					shouldGlow
+						? `${glowColor ? `--glow-color: ${glowColor};` : ''}--glow-intensity: ${this._config.glow_intensity}`
+						: ''
+				}
 				tabindex="${isCardClickable ? '0' : '-1'}"
 			>
 				<div class="container">
@@ -456,22 +465,25 @@ export class RoomCard extends LitElement {
 						${this._renderIconContainer(cardColors)}
 					</div>
 					<div class="content-right">
-						${innerEntities.length > 0
-							? html`
-									<div
-										class="states states-inner ${this._config
-											.entities_reverse_order
-											? 'states-reverse'
-											: ''}"
-									>
-										${innerEntities.map((item) => this._renderItem(item))}
-									</div>
-								`
-							: ''}
+						${
+							innerEntities.length > 0
+								? html`
+										<div
+											class="states states-inner ${
+												this._config.entities_reverse_order
+													? 'states-reverse'
+													: ''
+											}"
+										>
+											${innerEntities.map((item) => this._renderItem(item))}
+										</div>
+									`
+								: ''
+						}
 						<div
-							class="states ${this._config.entities_reverse_order
-								? 'states-reverse'
-								: ''}"
+							class="states ${
+								this._config.entities_reverse_order ? 'states-reverse' : ''
+							}"
 						>
 							${outerEntities.map((item) => this._renderItem(item))}
 						</div>
@@ -553,38 +565,45 @@ export class RoomCard extends LitElement {
 
 		return html`
 			<div class="icon-container">
-				${this._config?.background_type !== 'none'
-					? hasImage
+				${
+					this._config?.background_type !== 'none'
+						? hasImage
+							? html`
+									<div
+										class="icon-background icon-background-image ${
+											this._config?.background_image_square
+												? 'icon-background-square'
+												: ''
+										}"
+										style="background-image: url('${imageUrl}');"
+									></div>
+								`
+							: html`
+									<div
+										class="icon-background"
+										style="background-color: ${this._getValueRawOrTemplate(
+											colors.background_color
+										)}"
+									></div>
+								`
+						: ''
+				}
+				${
+					!hasImage
 						? html`
 								<div
-									class="icon-background icon-background-image ${this._config
-										?.background_image_square
-										? 'icon-background-square'
-										: ''}"
-									style="background-image: url('${imageUrl}');"
-								></div>
+									class="icon"
+									style="--icon-color: ${this._getValueRawOrTemplate(
+										colors.icon_color
+									)};"
+								>
+									<ha-icon
+										.icon=${this._getValueRawOrTemplate(this._config?.icon)}
+									/>
+								</div>
 							`
-						: html`
-								<div
-									class="icon-background"
-									style="background-color: ${this._getValueRawOrTemplate(
-										colors.background_color
-									)}"
-								></div>
-							`
-					: ''}
-				${!hasImage
-					? html`
-							<div
-								class="icon"
-								style="--icon-color: ${this._getValueRawOrTemplate(
-									colors.icon_color
-								)};"
-							>
-								<ha-icon .icon=${this._getValueRawOrTemplate(this._config?.icon)} />
-							</div>
-						`
-					: ''}
+						: ''
+				}
 			</div>
 		`;
 	}

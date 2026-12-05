@@ -56,6 +56,8 @@ export interface RoomCardConfig extends ActionsConfig {
 	entities_inner?: EntityConfig[];
 	entities_reverse_order?: boolean;
 	entities_two_columns?: boolean;
+	// Layout
+	compact?: boolean;
 	// Color options
 	use_template_color_for_title?: boolean;
 	use_template_color_for_secondary?: boolean;
@@ -90,6 +92,7 @@ export interface RoomCardInternalConfig extends RoomCardConfig {
 	background_image_square: boolean;
 	entities_reverse_order: boolean;
 	entities_two_columns: boolean;
+	compact: boolean;
 	use_template_color_for_title: boolean;
 	use_template_color_for_secondary: boolean;
 	use_template_color_for_tertiary: boolean;
@@ -117,6 +120,7 @@ export const DEFAULT_CARD_CONFIG: Omit<RoomCardInternalConfig, 'type' | 'name' |
 	background_image_square: false,
 	entities_reverse_order: false,
 	entities_two_columns: false,
+	compact: false,
 	use_template_color_for_title: false,
 	use_template_color_for_secondary: false,
 	use_template_color_for_tertiary: false,

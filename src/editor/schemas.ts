@@ -931,6 +931,15 @@ export function getMainSchema(ctx: SchemaContext): Schema {
 			],
 		},
 		{
+			name: 'compact',
+			label: localize(
+				ctx.hass,
+				'compact',
+				'Compact Layout — smaller icon and card height, fits 3 rows instead of 4'
+			),
+			selector: { boolean: {} },
+		},
+		{
 			name: 'entities_reverse_order',
 			label: localize(ctx.hass, 'entities_reverse_order', 'Reverse Entity Order'),
 			selector: { boolean: {} },

@@ -39,6 +39,17 @@ export const cardStyles = css`
 		box-shadow: var(--material-shadow-elevation-4);
 	}
 
+	/* Compact layout - card fits a 3 row grid slot instead of 4 */
+	:host([compact]) {
+		/* Icon and circle stay large so the circle still runs out of the
+		   bottom-left corner like in the default layout */
+		--icon-size: 64px;
+		--icon-background-size: 150px;
+		--state-item-size: 34px;
+		--state-icon-size: 1.4rem;
+		height: 180px;
+	}
+
 	ha-card {
 		border-radius: inherit;
 		background: var(--card-background-color);
@@ -99,6 +110,11 @@ export const cardStyles = css`
 		overflow: visible;
 	}
 
+	:host([compact]) .container {
+		padding: 16px 8px 16px 16px;
+		height: 148px;
+	}
+
 	.content-main {
 		display: flex;
 		flex-direction: column;
@@ -153,6 +169,13 @@ export const cardStyles = css`
 		height: 140px !important;
 		left: -16px !important;
 		top: -45px !important;
+	}
+
+	:host([compact]) .icon-background-square {
+		width: 112px !important;
+		height: 112px !important;
+		left: -13px !important;
+		top: -36px !important;
 	}
 
 	.icon {
@@ -243,6 +266,21 @@ export const cardStyles = css`
 
 	.states-reverse {
 		justify-content: flex-end;
+		padding-top: 0;
+		padding-bottom: 20px;
+	}
+
+	/* 4 compact items (4 x 34px + 3 x 8px = 160px) leave 10px above and below.
+	   The padding is set here explicitly so the mobile media query below,
+	   which resets it to 0, does not push the first item against the card edge */
+	:host([compact]) .states {
+		height: 180px;
+		gap: 8px;
+		padding-top: 20px;
+		padding-bottom: 0;
+	}
+
+	:host([compact]) .states-reverse {
 		padding-top: 0;
 		padding-bottom: 20px;
 	}
@@ -358,6 +396,24 @@ export const cardStyles = css`
 			height: 115px !important;
 			top: -45px !important;
 			left: -13px !important;
+		}
+
+		/* Compact stays a notch smaller than the mobile default */
+		:host([compact]) {
+			--icon-size: 56px;
+			--icon-background-size: 132px;
+		}
+
+		:host([compact]) .container {
+			padding: 12px 6px 12px 12px;
+			height: 156px;
+		}
+
+		:host([compact]) .icon-background-square {
+			width: 100px !important;
+			height: 100px !important;
+			left: -12px !important;
+			top: -36px !important;
 		}
 	}
 `;

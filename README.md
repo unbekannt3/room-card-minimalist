@@ -33,6 +33,7 @@ Based on [patrickfnielsen/hass-room-card](https://github.com/patrickfnielsen/has
   - [Template Variables](#template-variables)
 - [Examples](#examples)
 - [Layout & Theming](#layout--theming)
+  - [Compact Layout](#compact-layout)
 - [Internationalization](#internationalization)
 - [Development](#development)
 
@@ -93,6 +94,7 @@ The visual editor is fully supported. Below is the YAML reference.
 | `hold_action`                  | object  | —          | Action on hold                                                                                                                         |
 | `double_tap_action`            | object  | `none`     | Action on double-tap                                                                                                                   |
 | `use_template_color_for_title` | boolean | `false`    | Use preset color for room name                                                                                                         |
+| `compact`                      | boolean | `false`    | Smaller icon and card height, fits 3 grid rows instead of 4. See [Compact Layout](#compact-layout)                                     |
 | `entities_reverse_order`       | boolean | `false`    | Align entity indicators to bottom                                                                                                      |
 | `entities_two_columns`         | boolean | `false`    | **Advanced.** Render entities in two columns (up to 8 candidates per column, 4 visible each). See [Two Columns](#two-columns-advanced) |
 | `entities`                     | list    | —          | Entity state indicators. See [Entity States](#entity-states)                                                                           |
@@ -220,7 +222,7 @@ Configure the room icon and its background circle/image.
 ```yaml
 # Color circle (default)
 background_type: color
-background_circle_color: "#FF5722"
+background_circle_color: '#FF5722'
 
 # Person profile picture
 background_type: person
@@ -229,7 +231,7 @@ background_image_square: true
 
 # Custom image
 background_type: image
-background_image: "/local/images/room.jpg"
+background_image: '/local/images/room.jpg'
 ```
 
 ### Entity States
@@ -591,6 +593,19 @@ secondary: >
 ---
 
 ## Layout & Theming
+
+### Compact Layout
+
+The card is 4 grid rows tall by default. `compact: true` shrinks the room icon, the background circle, the state indicators and the card height so it occupies 3 rows in sections view:
+
+```yaml
+type: custom:room-card-minimalist
+name: Living Room
+icon: mdi:sofa
+compact: true
+```
+
+All other options behave the same. Entity indicators still show up to 4 per column.
 
 ### Layout Tips
 

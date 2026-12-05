@@ -172,6 +172,7 @@ export function applyDefaults(config: RoomCardConfig): RoomCardInternalConfig {
 			config.entities_reverse_order ?? DEFAULT_CARD_CONFIG.entities_reverse_order,
 		entities_two_columns:
 			config.entities_two_columns ?? DEFAULT_CARD_CONFIG.entities_two_columns,
+		compact: config.compact ?? DEFAULT_CARD_CONFIG.compact,
 		use_template_color_for_title:
 			config.use_template_color_for_title ?? DEFAULT_CARD_CONFIG.use_template_color_for_title,
 		use_template_color_for_secondary:

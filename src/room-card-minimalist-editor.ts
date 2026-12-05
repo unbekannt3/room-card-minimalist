@@ -570,26 +570,35 @@ export class RoomCardEditor extends LitElement {
 							: ''}
 					</div>
 					<div class="entity-controls">
-						<mwc-icon-button
+						<button
+							type="button"
+							class="icon-btn"
 							.disabled=${entity_idx === 0}
 							@click=${() => this._moveStateEntity(group, entity_idx, -1)}
 							title="${localize(this.hass, 'move_up', 'Move Up')}"
+							aria-label="${localize(this.hass, 'move_up', 'Move Up')}"
 						>
 							<ha-icon .icon=${'mdi:arrow-up'}></ha-icon>
-						</mwc-icon-button>
-						<mwc-icon-button
+						</button>
+						<button
+							type="button"
+							class="icon-btn"
 							.disabled=${entity_idx === total - 1}
 							@click=${() => this._moveStateEntity(group, entity_idx, 1)}
 							title="${localize(this.hass, 'move_down', 'Move Down')}"
+							aria-label="${localize(this.hass, 'move_down', 'Move Down')}"
 						>
 							<ha-icon .icon=${'mdi:arrow-down'}></ha-icon>
-						</mwc-icon-button>
-						<mwc-icon-button
+						</button>
+						<button
+							type="button"
+							class="icon-btn"
 							@click=${() => this._deleteStateEntity(group, entity_idx)}
 							title="${localize(this.hass, 'delete', 'Delete')}"
+							aria-label="${localize(this.hass, 'delete', 'Delete')}"
 						>
 							<ha-icon .icon=${'mdi:close'}></ha-icon>
-						</mwc-icon-button>
+						</button>
 					</div>
 				</div>
 
@@ -636,20 +645,24 @@ export class RoomCardEditor extends LitElement {
 						)}
 					</p>
 					${outerFull
-						? html`<mwc-button disabled style="cursor: not-allowed;">
+						? html`<button type="button" class="add-btn" disabled>
 								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
 									this.hass,
 									'add_state',
 									'Add State'
 								)}
-							</mwc-button>`
-						: html`<mwc-button @click=${() => this._addEntityState('outer')}>
+							</button>`
+						: html`<button
+								type="button"
+								class="add-btn"
+								@click=${() => this._addEntityState('outer')}
+							>
 								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
 									this.hass,
 									'add_state',
 									'Add State'
 								)}
-							</mwc-button>`}
+							</button>`}
 				</div>
 				<p class="column-group-hint">
 					${localize(
@@ -670,20 +683,24 @@ export class RoomCardEditor extends LitElement {
 						)}
 					</p>
 					${innerFull
-						? html`<mwc-button disabled style="cursor: not-allowed;">
+						? html`<button type="button" class="add-btn" disabled>
 								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
 									this.hass,
 									'add_state',
 									'Add State'
 								)}
-							</mwc-button>`
-						: html`<mwc-button @click=${() => this._addEntityState('inner')}>
+							</button>`
+						: html`<button
+								type="button"
+								class="add-btn"
+								@click=${() => this._addEntityState('inner')}
+							>
 								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
 									this.hass,
 									'add_state',
 									'Add State'
 								)}
-							</mwc-button>`}
+							</button>`}
 				</div>
 				<p class="column-group-hint">
 					${localize(
@@ -719,8 +736,9 @@ export class RoomCardEditor extends LitElement {
 				${this._config.entities_two_columns
 					? ''
 					: (this._config.entities?.length || 0) >= MAX_CONFIGURABLE_ENTITIES
-						? html`<mwc-button
-								style="margin-top: 5px; cursor: not-allowed;"
+						? html`<button
+								type="button"
+								class="add-btn"
 								disabled
 								title="${localize(
 									this.hass,
@@ -733,9 +751,10 @@ export class RoomCardEditor extends LitElement {
 									'add_state',
 									'Add State'
 								)}
-							</mwc-button>`
-						: html`<mwc-button
-								style="margin-top: 5px; cursor: pointer;"
+							</button>`
+						: html`<button
+								type="button"
+								class="add-btn"
 								@click=${() => this._addEntityState('outer')}
 							>
 								<ha-icon .icon=${'mdi:plus'}></ha-icon>${localize(
@@ -743,7 +762,7 @@ export class RoomCardEditor extends LitElement {
 									'add_state',
 									'Add State'
 								)}
-							</mwc-button>`}
+							</button>`}
 			</div>
 			<p style="margin: 0 0 8px; font-size: 12px; color: var(--secondary-text-color);">
 				${this._config?.entities_two_columns

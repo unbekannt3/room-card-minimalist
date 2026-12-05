@@ -188,4 +188,57 @@ export const editorStyles = css`
 		min-width: 0 !important;
 		width: 100% !important;
 	}
+
+	/* Native buttons: HA 2026.12 removed all mwc-* elements from the frontend */
+	.icon-btn,
+	.add-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: none;
+		background: none;
+		color: var(--primary-text-color);
+		font: inherit;
+		cursor: pointer;
+		transition: background-color 0.2s ease;
+	}
+
+	.icon-btn {
+		width: 40px;
+		height: 40px;
+		padding: 0;
+		border-radius: 50%;
+		--mdc-icon-size: 24px;
+	}
+
+	.add-btn {
+		gap: 6px;
+		margin-top: 5px;
+		padding: 0 12px;
+		height: 36px;
+		border-radius: 18px;
+		color: var(--primary-color);
+		font-size: 14px;
+		font-weight: 500;
+		white-space: nowrap;
+		flex-shrink: 0;
+		--mdc-icon-size: 18px;
+	}
+
+	.icon-btn:hover:not(:disabled),
+	.add-btn:hover:not(:disabled) {
+		background-color: var(--secondary-background-color);
+	}
+
+	.icon-btn:focus-visible,
+	.add-btn:focus-visible {
+		outline: 2px solid var(--primary-color);
+		outline-offset: 2px;
+	}
+
+	.icon-btn:disabled,
+	.add-btn:disabled {
+		color: var(--disabled-text-color);
+		cursor: not-allowed;
+	}
 `;

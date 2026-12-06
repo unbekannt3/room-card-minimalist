@@ -1,3 +1,14 @@
+## [1.5.0-beta.6](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.5...v1.5.0-beta.6) (2026-12-06)
+
+### Features
+
+* compact layout that fits 3 grid rows ([#86](https://github.com/unbekannt3/room-card-minimalist/issues/86)) ([7b4541d](https://github.com/unbekannt3/room-card-minimalist/commit/7b4541d6ce7746b9429bf6db00e6f9f97115f050))
+* let the room name use free space above bottom-aligned states ([0cb880c](https://github.com/unbekannt3/room-card-minimalist/commit/0cb880cb424f339fe7ba4b16d149e1184d7680de))
+
+### Bug Fixes
+
+* **editor:** replace removed mwc buttons with native buttons ([6667cde](https://github.com/unbekannt3/room-card-minimalist/commit/6667cdebfb34246e6edfa780cb77395e66b136f4))
+
 ## [1.5.0-beta.5](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.4...v1.5.0-beta.5) (2026-07-26)
 
 ### Features

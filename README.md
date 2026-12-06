@@ -1,12 +1,16 @@
 # Room Card Minimalist
 
+<!-- ha-marketplace:exclude-start -->
+
 [![homeassistant][homeassistant]][home-assistant]
-[![hacs][hacs-badge]][hacs-url]
+[![marketplace][marketplace-badge]][marketplace-url]
 [![release][release-badge]][release-url]
 [![prerelease][prerelease-badge]][release-url]
 ![downloads][downloads-badge]
 ![build][build-badge]
 [![license][license-badge]][license-url]
+
+<!-- ha-marketplace:exclude-end -->
 
 ![Card - Dark Theme](https://github.com/unbekannt3/hass-room-card-minimalist/blob/main/docs/images/cards-dark.png?raw=true)
 ![Card - Light Theme](https://github.com/unbekannt3/hass-room-card-minimalist/blob/main/docs/images/cards-light.png?raw=true)
@@ -39,13 +43,15 @@ Based on [patrickfnielsen/hass-room-card](https://github.com/patrickfnielsen/has
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
-### HACS (Recommended)
+### Marketplace (Recommended)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=unbekannt3&repository=room-card-minimalist)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)][marketplace-url]
 
-Or search for "room-card-minimalist" in [HACS][hacs].
+Or open _Settings_ → _Marketplace_ in Home Assistant and search for "Room Card Minimalist". On Home Assistant 2026.10 and older the button above opens HACS instead.
 
 ### Manual
 
@@ -63,6 +69,8 @@ Or search for "room-card-minimalist" in [HACS][hacs].
          - url: /local/room-card-minimalist.js
            type: module
      ```
+
+<!-- ha-marketplace:exclude-end -->
 
 ---
 
@@ -658,8 +666,8 @@ Add the dev resource in HA: `http://localhost:8080/room-card-minimalist.js` (Jav
 <!-- Badges -->
 
 [homeassistant]: https://img.shields.io/badge/home%20assistant-%2341BDF5.svg?style=flat-square&logo=home-assistant&logoColor=white
-[hacs-url]: https://github.com/hacs/integration
-[hacs-badge]: https://img.shields.io/badge/hacs-default-orange.svg?style=flat-square
+[marketplace-url]: https://my.home-assistant.io/redirect/hacs_repository/?owner=unbekannt3&repository=room-card-minimalist&category=plugin
+[marketplace-badge]: https://img.shields.io/badge/marketplace-dashboard-orange.svg?style=flat-square
 [release-badge]: https://img.shields.io/github/v/release/unbekannt3/room-card-minimalist?style=flat-square
 [prerelease-badge]: https://img.shields.io/github/v/release/unbekannt3/room-card-minimalist?include_prereleases&style=flat-square&label=prerelease
 [downloads-badge]: https://img.shields.io/github/downloads/unbekannt3/room-card-minimalist/total?style=flat-square
@@ -669,6 +677,5 @@ Add the dev resource in HA: `http://localhost:8080/room-card-minimalist.js` (Jav
 <!-- References -->
 
 [home-assistant]: https://www.home-assistant.io/
-[hacs]: https://hacs.xyz
 [release-url]: https://github.com/unbekannt3/room-card-minimalist/releases
 [license-url]: https://github.com/unbekannt3/room-card-minimalist/blob/main/LICENSE

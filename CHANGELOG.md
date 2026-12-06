@@ -1,3 +1,9 @@
+## [1.5.0-beta.7](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.6...v1.5.0-beta.7) (2026-12-06)
+
+### Bug Fixes
+
+* cancel pending hold action when the user scrolls ([#90](https://github.com/unbekannt3/room-card-minimalist/issues/90)) ([f91e164](https://github.com/unbekannt3/room-card-minimalist/commit/f91e164049b4a404fc68d2a10887658fe7c5e9d5))
+
 ## [1.5.0-beta.6](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.5...v1.5.0-beta.6) (2026-12-06)
 
 ### Features

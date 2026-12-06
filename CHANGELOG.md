@@ -1,3 +1,78 @@
+## [1.5.0-beta.8](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.7...v1.5.0-beta.8) (2026-12-06)
+
+### Other
+
+* point installation to the Marketplace, hide GitHub-only sections there ([e66ec2e](https://github.com/unbekannt3/room-card-minimalist/commit/e66ec2ede091d4f5391f38293a872b13958965c7))
+
+## [1.5.0-beta.7](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.6...v1.5.0-beta.7) (2026-12-06)
+
+### Bug Fixes
+
+* cancel pending hold action when the user scrolls ([#90](https://github.com/unbekannt3/room-card-minimalist/issues/90)) ([f91e164](https://github.com/unbekannt3/room-card-minimalist/commit/f91e164049b4a404fc68d2a10887658fe7c5e9d5))
+
+## [1.5.0-beta.6](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.5...v1.5.0-beta.6) (2026-12-06)
+
+### Features
+
+* compact layout that fits 3 grid rows ([#86](https://github.com/unbekannt3/room-card-minimalist/issues/86)) ([7b4541d](https://github.com/unbekannt3/room-card-minimalist/commit/7b4541d6ce7746b9429bf6db00e6f9f97115f050))
+* let the room name use free space above bottom-aligned states ([0cb880c](https://github.com/unbekannt3/room-card-minimalist/commit/0cb880cb424f339fe7ba4b16d149e1184d7680de))
+
+### Bug Fixes
+
+* **editor:** replace removed mwc buttons with native buttons ([6667cde](https://github.com/unbekannt3/room-card-minimalist/commit/6667cdebfb34246e6edfa780cb77395e66b136f4))
+
+## [1.5.0-beta.5](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.4...v1.5.0-beta.5) (2026-07-26)
+
+### Features
+
+* provide entity variable in entity templates ([#88](https://github.com/unbekannt3/room-card-minimalist/issues/88)) ([8ba1722](https://github.com/unbekannt3/room-card-minimalist/commit/8ba17226391b422986ecedf9c638b3f2b58e78e2))
+
+### Bug Fixes
+
+* entity states updating one cycle too late ([#88](https://github.com/unbekannt3/room-card-minimalist/issues/88)) ([49a71ab](https://github.com/unbekannt3/room-card-minimalist/commit/49a71ab51c8d98cd9d5ba130a8fdbc1acf8aae66))
+
+## [1.5.0-beta.4](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.3...v1.5.0-beta.4) (2026-05-14)
+
+### Features
+
+* optional two-column entity layout ([30a417d](https://github.com/unbekannt3/room-card-minimalist/commit/30a417dd25c4db115be32bc3b7daf7b63c52d108)), closes [#57](https://github.com/unbekannt3/room-card-minimalist/issues/57)
+
+## [1.5.0-beta.3](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.2...v1.5.0-beta.3) (2026-05-14)
+
+### Features
+
+* allow templates for card preset and icon ([e5c599d](https://github.com/unbekannt3/room-card-minimalist/commit/e5c599d343e4f288b5a09e34008eccf96a39ee7b)), closes [#83](https://github.com/unbekannt3/room-card-minimalist/issues/83)
+
+### Other
+
+* npm updates ([dd546a9](https://github.com/unbekannt3/room-card-minimalist/commit/dd546a9718643ff5c3767bb50174d009cba705cd))
+
+## [1.5.0-beta.2](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.1...v1.5.0-beta.2) (2026-05-10)
+
+### Features
+
+* allow templates for entity color presets ([3cae846](https://github.com/unbekannt3/room-card-minimalist/commit/3cae846babce7b75eef0feb1798d4dfcd84e2896)), closes [#80](https://github.com/unbekannt3/room-card-minimalist/issues/80)
+* glowing border driven by template condition ([6241a09](https://github.com/unbekannt3/room-card-minimalist/commit/6241a09c799d5c51a143a737d28de1f07c4bc7e1)), closes [#77](https://github.com/unbekannt3/room-card-minimalist/issues/77)
+
+## [1.5.0-beta.1](https://github.com/unbekannt3/room-card-minimalist/compare/v1.4.3...v1.5.0-beta.1) (2026-03-07)
+
+### Features
+
+* allow more than 4 entities with conditional visibility ([641c7a1](https://github.com/unbekannt3/room-card-minimalist/commit/641c7a18b74374c525c811fafd3f2ade2dec53a5)), closes [#57](https://github.com/unbekannt3/room-card-minimalist/issues/57)
+
+### Other
+
+* **deps-dev:** bump @commitlint/cli from 20.4.1 to 20.4.3 ([c57cb5c](https://github.com/unbekannt3/room-card-minimalist/commit/c57cb5c1af85124af9cad438d97cbf2665ce9b1b))
+* **deps-dev:** bump @commitlint/config-conventional ([218dfe0](https://github.com/unbekannt3/room-card-minimalist/commit/218dfe056cdba35ae5e6cd5413b2c7f3e76894c8))
+* **deps-dev:** bump @semantic-release/github from 12.0.3 to 12.0.5 ([5a97148](https://github.com/unbekannt3/room-card-minimalist/commit/5a971480c2a96c8894f8d2d6e7c634493cadd981))
+* **deps-dev:** bump @types/node from 25.2.3 to 25.3.0 ([560bb5d](https://github.com/unbekannt3/room-card-minimalist/commit/560bb5d27515c93d8c5cd1b5bbc902a505d0b962))
+* **deps-dev:** bump @types/node from 25.3.0 to 25.3.3 ([9dd76f8](https://github.com/unbekannt3/room-card-minimalist/commit/9dd76f81214cb8f4d6c178bb2800f9557d380bad))
+* **deps-dev:** bump qs from 6.14.1 to 6.14.2 ([6724596](https://github.com/unbekannt3/room-card-minimalist/commit/67245965ba1b711227572edc7f26c3fdf641d918))
+* **deps-dev:** bump terser-webpack-plugin from 5.3.16 to 5.3.17 ([fa6640d](https://github.com/unbekannt3/room-card-minimalist/commit/fa6640d990617754188ab8d993128ad5822798e7))
+* **deps-dev:** bump webpack from 5.105.0 to 5.105.1 ([d20cf07](https://github.com/unbekannt3/room-card-minimalist/commit/d20cf07e6d93a6b078973959944fe13b2b31a329))
+* **deps-dev:** bump webpack from 5.105.2 to 5.105.4 ([f1824d4](https://github.com/unbekannt3/room-card-minimalist/commit/f1824d4e02fc6f401e6cd509aebddc21c15da8a9))
+* **deps:** bump tar and npm ([b7da93e](https://github.com/unbekannt3/room-card-minimalist/commit/b7da93ebb61a4abf12c1f41ac888eba5b2f103f6))
+
 ## [1.4.3](https://github.com/unbekannt3/room-card-minimalist/compare/v1.4.2...v1.4.3) (2026-02-13)
 
 ### Bug Fixes

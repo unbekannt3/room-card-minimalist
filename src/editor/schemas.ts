@@ -102,6 +102,7 @@ export function getCustomMultiStateSchema(ctx: SchemaContext, item: EntityConfig
 					selector: {
 						select: {
 							multiple: false,
+							custom_value: true,
 							mode: 'dropdown',
 							options: getColorTemplateOptions(ctx.hass) as SelectOption[],
 						},
@@ -114,12 +115,12 @@ export function getCustomMultiStateSchema(ctx: SchemaContext, item: EntityConfig
 						{
 							name: `color_${state}`,
 							label: localize(ctx.hass, 'icon_color', 'Color'),
-							selector: { text: {} },
+							selector: { template: {} },
 						},
 						{
 							name: `background_color_${state}`,
 							label: localize(ctx.hass, 'background_circle_color', 'Background'),
-							selector: { text: {} },
+							selector: { template: {} },
 						},
 					],
 				},
@@ -173,12 +174,12 @@ export function getClimateEntitySchema(ctx: SchemaContext, item: EntityConfig): 
 						{
 							name: `color_${mode}`,
 							label: `Color for ${modeLabel}`,
-							selector: { text: {} },
+							selector: { template: {} },
 						},
 						{
 							name: `background_color_${mode}`,
 							label: `${localize(ctx.hass, 'background_color_for', 'Background Color for')} ${modeLabel}`,
-							selector: { text: {} },
+							selector: { template: {} },
 						},
 					],
 				},
@@ -192,6 +193,7 @@ export function getClimateEntitySchema(ctx: SchemaContext, item: EntityConfig): 
 							selector: {
 								select: {
 									multiple: false,
+									custom_value: true,
 									mode: 'dropdown',
 									options: getColorTemplateOptions(ctx.hass) as SelectOption[],
 								},
@@ -219,6 +221,11 @@ export function getEntitySchema(ctx: SchemaContext, item: EntityConfig): Schema 
 	const isClimate = isClimateEntityConfig(item);
 
 	let baseSchema: SchemaItem[] = [
+		{
+			name: 'title',
+			label: localize(ctx.hass, 'entity_title', 'Title (optional)'),
+			selector: { text: {} },
+		},
 		{
 			name: 'type',
 			label: localize(ctx.hass, 'state_type', 'State Type'),
@@ -282,12 +289,12 @@ export function getEntitySchema(ctx: SchemaContext, item: EntityConfig): Schema 
 							{
 								name: 'color_on',
 								label: localize(ctx.hass, 'color_on', 'Color (On)'),
-								selector: { text: {} },
+								selector: { template: {} },
 							},
 							{
 								name: 'color_off',
 								label: localize(ctx.hass, 'color_off', 'Color (Off)'),
-								selector: { text: {} },
+								selector: { template: {} },
 							},
 						],
 					},
@@ -301,6 +308,7 @@ export function getEntitySchema(ctx: SchemaContext, item: EntityConfig): Schema 
 								selector: {
 									select: {
 										multiple: false,
+										custom_value: true,
 										mode: 'dropdown',
 										options: getColorTemplateOptions(
 											ctx.hass
@@ -314,6 +322,7 @@ export function getEntitySchema(ctx: SchemaContext, item: EntityConfig): Schema 
 								selector: {
 									select: {
 										multiple: false,
+										custom_value: true,
 										mode: 'dropdown',
 										options: getColorTemplateOptions(
 											ctx.hass
@@ -334,7 +343,7 @@ export function getEntitySchema(ctx: SchemaContext, item: EntityConfig): Schema 
 									'background_color_on',
 									'Background Color (On)'
 								),
-								selector: { text: {} },
+								selector: { template: {} },
 							},
 							{
 								name: 'background_color_off',
@@ -343,11 +352,17 @@ export function getEntitySchema(ctx: SchemaContext, item: EntityConfig): Schema 
 									'background_color_off',
 									'Background Color (Off)'
 								),
-								selector: { text: {} },
+								selector: { template: {} },
 							},
 						],
 					},
 				] as SchemaItem[])),
+		// Visibility condition
+		{
+			name: 'visibility_condition',
+			label: localize(ctx.hass, 'visibility_condition', 'Visibility Condition'),
+			selector: { template: {} },
+		},
 		// Show Value fields
 		{
 			name: 'show_value',
@@ -619,8 +634,7 @@ export function getMainSchema(ctx: SchemaContext): Schema {
 			name: 'icon',
 			label: ctx.hass?.localize?.('ui.panel.lovelace.editor.card.generic.icon') || 'Icon',
 			required: true,
-			selector: { icon: {} },
-			context: { icon_entity: 'entity' },
+			selector: { template: {} },
 		},
 		{
 			name: 'card_template',
@@ -628,6 +642,7 @@ export function getMainSchema(ctx: SchemaContext): Schema {
 			selector: {
 				select: {
 					multiple: false,
+					custom_value: true,
 					mode: 'dropdown',
 					options: getColorTemplateOptions(ctx.hass) as SelectOption[],
 				},
@@ -871,9 +886,71 @@ export function getMainSchema(ctx: SchemaContext): Schema {
 				...getBackgroundSchema(ctx),
 			],
 		},
+		// Glow - Expandable Section
+		{
+			type: 'expandable',
+			expanded: false,
+			name: '',
+			title: localize(ctx.hass, 'glow', 'Glow'),
+			schema: [
+				{
+					name: 'show_glow',
+					label: localize(ctx.hass, 'show_glow_description', 'Enable Glowing Border'),
+					selector: { boolean: {} },
+				},
+				{
+					name: 'glow_condition',
+					label: localize(
+						ctx.hass,
+						'glow_condition',
+						'Glow Condition (Jinja template, truthy = glow)'
+					),
+					selector: { template: {} },
+				},
+				{
+					name: 'glow_color',
+					label: localize(
+						ctx.hass,
+						'glow_color',
+						'Glow Color (optional, supports templates)'
+					),
+					selector: { template: {} },
+				},
+				{
+					name: 'glow_intensity',
+					label: localize(ctx.hass, 'glow_intensity', 'Glow Intensity'),
+					selector: {
+						number: {
+							min: 1,
+							max: 5,
+							step: 1,
+							mode: 'slider',
+						},
+					},
+				},
+			],
+		},
+		{
+			name: 'compact',
+			label: localize(
+				ctx.hass,
+				'compact',
+				'Compact Layout — smaller icon and card height, fits 3 rows instead of 4'
+			),
+			selector: { boolean: {} },
+		},
 		{
 			name: 'entities_reverse_order',
 			label: localize(ctx.hass, 'entities_reverse_order', 'Reverse Entity Order'),
+			selector: { boolean: {} },
+		},
+		{
+			name: 'entities_two_columns',
+			label: localize(
+				ctx.hass,
+				'entities_two_columns',
+				'Two Columns (Advanced) — up to 8 icons. Warning: the second column takes ~25% of the card width. Little room left for the room name and secondary/tertiary text, long names will be truncated. Layout becomes unpredictable on narrow dashboard columns (e.g. mobile, single-column layouts).'
+			),
 			selector: { boolean: {} },
 		},
 	];

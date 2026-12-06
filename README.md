@@ -1,12 +1,16 @@
 # Room Card Minimalist
 
+<!-- ha-marketplace:exclude-start -->
+
 [![homeassistant][homeassistant]][home-assistant]
-[![hacs][hacs-badge]][hacs-url]
+[![marketplace][marketplace-badge]][marketplace-url]
 [![release][release-badge]][release-url]
 [![prerelease][prerelease-badge]][release-url]
 ![downloads][downloads-badge]
 ![build][build-badge]
 [![license][license-badge]][license-url]
+
+<!-- ha-marketplace:exclude-end -->
 
 ![Card - Dark Theme](https://github.com/unbekannt3/hass-room-card-minimalist/blob/main/docs/images/cards-dark.png?raw=true)
 ![Card - Light Theme](https://github.com/unbekannt3/hass-room-card-minimalist/blob/main/docs/images/cards-light.png?raw=true)
@@ -26,23 +30,28 @@ Based on [patrickfnielsen/hass-room-card](https://github.com/patrickfnielsen/has
   - [Secondary & Tertiary Info](#secondary--tertiary-info)
   - [Icon & Background](#icon--background)
   - [Entity States](#entity-states)
+  - [Conditional Visibility](#conditional-visibility)
   - [Multi-State Entities](#multi-state-entities)
   - [Climate Entities](#climate-entities)
   - [Color Templates](#color-templates)
+  - [Template Variables](#template-variables)
 - [Examples](#examples)
 - [Layout & Theming](#layout--theming)
+  - [Compact Layout](#compact-layout)
 - [Internationalization](#internationalization)
 - [Development](#development)
 
 ---
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
-### HACS (Recommended)
+### Marketplace (Recommended)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=unbekannt3&repository=room-card-minimalist)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)][marketplace-url]
 
-Or search for "room-card-minimalist" in [HACS][hacs].
+Or open _Settings_ → _Marketplace_ in Home Assistant and search for "Room Card Minimalist". On Home Assistant 2026.10 and older the button above opens HACS instead.
 
 ### Manual
 
@@ -60,6 +69,8 @@ Or search for "room-card-minimalist" in [HACS][hacs].
          - url: /local/room-card-minimalist.js
            type: module
      ```
+
+<!-- ha-marketplace:exclude-end -->
 
 ---
 
@@ -82,17 +93,70 @@ The visual editor is fully supported. Below is the YAML reference.
 
 ### Basic Settings
 
-| Name                           | Type    | Default    | Description                                                                        |
-| :----------------------------- | :------ | :--------- | :--------------------------------------------------------------------------------- |
-| `name`                         | string  | _Required_ | Room name                                                                          |
-| `icon`                         | string  | _Required_ | Room icon (e.g., `mdi:sofa`)                                                       |
-| `card_template`                | string  | —          | Color preset. See [Color Templates](#color-templates)                              |
-| `tap_action`                   | object  | —          | Action on tap. See [HA actions](https://www.home-assistant.io/dashboards/actions/) |
-| `hold_action`                  | object  | —          | Action on hold                                                                     |
-| `double_tap_action`            | object  | `none`     | Action on double-tap                                                               |
-| `use_template_color_for_title` | boolean | `false`    | Use preset color for room name                                                     |
-| `entities_reverse_order`       | boolean | `false`    | Align entity indicators to bottom                                                  |
-| `entities`                     | list    | —          | Entity state indicators (max 4). See [Entity States](#entity-states)               |
+| Name                           | Type    | Default    | Description                                                                                                                            |
+| :----------------------------- | :------ | :--------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                         | string  | _Required_ | Room name                                                                                                                              |
+| `icon`                         | string  | _Required_ | Room icon (e.g., `mdi:sofa`). Accepts Jinja template returning an icon name                                                            |
+| `card_template`                | string  | —          | Color preset. Accepts preset name or Jinja template returning one. See [Color Templates](#color-templates)                             |
+| `tap_action`                   | object  | —          | Action on tap. See [HA actions](https://www.home-assistant.io/dashboards/actions/)                                                     |
+| `hold_action`                  | object  | —          | Action on hold                                                                                                                         |
+| `double_tap_action`            | object  | `none`     | Action on double-tap                                                                                                                   |
+| `use_template_color_for_title` | boolean | `false`    | Use preset color for room name                                                                                                         |
+| `compact`                      | boolean | `false`    | Smaller icon and card height, fits 3 grid rows instead of 4. See [Compact Layout](#compact-layout)                                     |
+| `entities_reverse_order`       | boolean | `false`    | Align entity indicators to bottom. With fewer than 4 indicators the room name uses the free space above them                           |
+| `entities_two_columns`         | boolean | `false`    | **Advanced.** Render entities in two columns (up to 8 candidates per column, 4 visible each). See [Two Columns](#two-columns-advanced) |
+| `entities`                     | list    | —          | Entity state indicators. See [Entity States](#entity-states)                                                                           |
+| `show_glow`                    | boolean | `false`    | Enable glowing border. See [Glow](#glow)                                                                                               |
+| `glow_condition`               | string  | —          | Jinja template controlling the glow. Glows when result is truthy                                                                       |
+| `glow_color`                   | string  | —          | Custom glow color (supports templates). Empty = card preset color                                                                      |
+| `glow_intensity`               | number  | `2`        | Glow strength `1`–`5` (blur/spread multiplier)                                                                                         |
+
+### Templated Card Preset & Icon
+
+`card_template` and `icon` both accept Jinja templates resolving to a preset name or icon name respectively.
+
+```yaml
+# Preset based on light state
+card_template: "{{ 'lightgreen' if is_state('light.wohnzimmer','on') else 'red' }}"
+
+# Preset based on numeric value
+card_template: >
+  {% set t = states('sensor.living_room_temperature') | float %}
+  {% if t > 25 %}red{% elif t > 20 %}orange{% else %}lightblue{% endif %}
+
+# Icon swapped by state
+icon: "{{ 'mdi:sofa' if is_state('light.wohnzimmer','on') else 'mdi:sofa-outline' }}"
+```
+
+Resolved output must match an existing preset name (`red`, `lightgreen`, `blue`, …). See [Color Templates](#color-templates).
+
+### Glow
+
+Pulsing border driven by a Jinja template. The card glows whenever `glow_condition` evaluates to a truthy value (anything other than empty, `False`, `false`, `None`, `0`).
+
+```yaml
+show_glow: true
+glow_condition: "{{ is_state('binary_sensor.living_room_motion', 'on') }}"
+# optional, defaults to card preset color
+glow_color: "{{ 'red' if is_state('alarm_control_panel.home', 'triggered') else 'gold' }}"
+glow_intensity: 3 # 1 (subtle) to 5 (strong), default 2
+```
+
+More examples:
+
+```yaml
+# Glow when any light in the area is on
+glow_condition: >
+  {{ expand(area_entities('Living Room'))
+     | selectattr('domain','eq','light')
+     | selectattr('state','eq','on') | list | count > 0 }}
+
+# Glow when vacuum is cleaning or returning
+glow_condition: "{{ states('vacuum.roomba') in ['cleaning', 'returning'] }}"
+
+# Glow when someone is home
+glow_condition: "{{ is_state('person.alice', 'home') }}"
+```
 
 ### Secondary & Tertiary Info
 
@@ -166,7 +230,7 @@ Configure the room icon and its background circle/image.
 ```yaml
 # Color circle (default)
 background_type: color
-background_circle_color: "#FF5722"
+background_circle_color: '#FF5722'
 
 # Person profile picture
 background_type: person
@@ -175,33 +239,35 @@ background_image_square: true
 
 # Custom image
 background_type: image
-background_image: "/local/images/room.jpg"
+background_image: '/local/images/room.jpg'
 ```
 
 ### Entity States
 
-Up to 4 entity indicators on the right side of the card. Each can be an `entity` or `template` type.
+You can configure up to 8 entity indicators. By default the first 4 **visible** entities are displayed on the card; set `entities_two_columns: true` to show all 8 in two columns (see [Two Columns](#two-columns-advanced) for caveats). Use `visibility_condition` to conditionally show/hide entities at runtime (e.g., hide AC in summer, show presence only when detected). Entities without a condition are always visible. When `entities_reverse_order` is enabled, the visible entities are aligned from bottom to top.
 
-| Name                   | Type    | Default    | Description                                            |
-| :--------------------- | :------ | :--------- | :----------------------------------------------------- |
-| `type`                 | enum    | _Required_ | `entity` or `template`                                 |
-| `icon`                 | string  | _Required_ | Icon when on/active                                    |
-| `icon_off`             | string  | —          | Icon when off (defaults to `icon`)                     |
-| `entity`               | string  | —          | Entity ID (required for `type: entity`)                |
-| `on_state`             | string  | —          | State value considered "on" (required for non-climate) |
-| `condition`            | string  | —          | Template condition (required for `type: template`)     |
-| `show_value`           | boolean | `false`    | Display custom state value as label on the circle      |
-| `value_template`       | string  | —          | Template for the value to be displayed as label        |
-| `color_on`             | string  | —          | Icon color when on                                     |
-| `color_off`            | string  | —          | Icon color when off                                    |
-| `background_color_on`  | string  | —          | Background when on                                     |
-| `background_color_off` | string  | —          | Background when off                                    |
-| `template_on`          | string  | —          | Color preset when on                                   |
-| `template_off`         | string  | —          | Color preset when off                                  |
-| `use_light_color`      | boolean | `false`    | Use actual light color (for `light.*` entities)        |
-| `tap_action`           | object  | —          | Action on tap                                          |
-| `hold_action`          | object  | —          | Action on hold                                         |
-| `double_tap_action`    | object  | `none`     | Action on double-tap                                   |
+| Name                   | Type    | Default    | Description                                                                          |
+| :--------------------- | :------ | :--------- | :----------------------------------------------------------------------------------- |
+| `type`                 | enum    | _Required_ | `entity` or `template`                                                               |
+| `title`                | string  | —          | Custom title for the editor (not displayed on card)                                  |
+| `icon`                 | string  | _Required_ | Icon when on/active                                                                  |
+| `icon_off`             | string  | —          | Icon when off (defaults to `icon`)                                                   |
+| `visibility_condition` | string  | —          | Jinja2 template. Non-empty/truthy = visible, empty = always visible                  |
+| `entity`               | string  | —          | Entity ID (required for `type: entity`)                                              |
+| `on_state`             | string  | —          | State value considered "on" (required for non-climate)                               |
+| `condition`            | string  | —          | Template condition (required for `type: template`)                                   |
+| `show_value`           | boolean | `false`    | Display custom state value as label on the circle                                    |
+| `value_template`       | string  | —          | Template for the value to be displayed as label                                      |
+| `color_on`             | string  | —          | Icon color when on (supports templates)                                              |
+| `color_off`            | string  | —          | Icon color when off (supports templates)                                             |
+| `background_color_on`  | string  | —          | Background when on (supports templates)                                              |
+| `background_color_off` | string  | —          | Background when off (supports templates)                                             |
+| `template_on`          | string  | —          | Color preset when on. Accepts preset name or Jinja template returning a preset name  |
+| `template_off`         | string  | —          | Color preset when off. Accepts preset name or Jinja template returning a preset name |
+| `use_light_color`      | boolean | `false`    | Use actual light color (for `light.*` entities)                                      |
+| `tap_action`           | object  | —          | Action on tap                                                                        |
+| `hold_action`          | object  | —          | Action on hold                                                                       |
+| `double_tap_action`    | object  | `none`     | Action on double-tap                                                                 |
 
 **Entity example:**
 
@@ -243,6 +309,99 @@ entities:
         | selectattr('state','eq','on') | list | count %}
       {% if count > 0 %}{{ count }}{% endif %}
     template_on: yellow
+```
+
+**Templated colors and presets:**
+
+All color fields (`color_on`, `color_off`, `background_color_on`, `background_color_off`) and preset fields (`template_on`, `template_off`, and the multi-state/climate variants like `color_${state}`, `template_${mode}`) accept Jinja2 templates.
+
+> **Note on `_on` vs `_off`:** the `_on` variants only apply when the entity is considered on (`on_state` matches for `type: entity`, or `condition` is truthy for `type: template`). When the entity is off, the `_off` variants are used. If you want the same template applied regardless of state, set it on both.
+
+```yaml
+entities:
+  # Color follows sensor value
+  - type: entity
+    entity: sensor.battery_level
+    icon: mdi:battery
+    on_state: 'on'
+    color_on: >
+      {% set b = states('sensor.battery_level') | int(0) %}
+      {% if b < 20 %}red{% elif b < 50 %}orange{% else %}green{% endif %}
+
+  # Preset name picked by template
+  - type: entity
+    entity: light.ceiling
+    icon: mdi:ceiling-light
+    on_state: 'on'
+    template_on: >
+      {{ 'red' if is_state('alarm_control_panel.home','triggered') else 'yellow' }}
+```
+
+### Two Columns (Advanced)
+
+Set `entities_two_columns: true` to show entities in two columns. Each column has its own pool of up to 8 candidate entities; the first 4 **visible** entities from each pool are displayed on the card (up to 8 icons total). The card has a fixed height, so anything beyond that is clipped — use `visibility_condition` per entity to control which candidates show up at runtime.
+
+| Column | Position           | Config key       | Pool size | Visible |
+| :----- | :----------------- | :--------------- | :-------- | :------ |
+| Outer  | Next to room text  | `entities`       | 8         | First 4 |
+| Inner  | Closer to the text | `entities_inner` | 8         | First 4 |
+
+> ⚠️ **Warning:** the second column eats roughly 25% of the card width, leaving very little room for the room name and secondary/tertiary text. Long names will be truncated. On narrow dashboard columns (especially mobile) the result is unpredictable — verify it on every breakpoint you target.
+
+```yaml
+type: custom:room-card-minimalist
+name: Server
+icon: mdi:server
+entities_two_columns: true
+entities: # outer column
+  - { type: entity, entity: switch.privacy, icon: mdi:cctv, on_state: 'on' }
+  - { type: entity, entity: binary_sensor.internet, icon: mdi:web, on_state: 'on' }
+  - { type: entity, entity: binary_sensor.host, icon: mdi:ubuntu, on_state: 'on' }
+  - { type: entity, entity: switch.fan, icon: mdi:fan, on_state: 'on' }
+entities_inner: # inner column
+  - { type: entity, entity: sensor.cpu, icon: mdi:chip, on_state: 'on' }
+  - { type: entity, entity: sensor.disk, icon: mdi:harddisk, on_state: 'on' }
+  - { type: entity, entity: sensor.mem, icon: mdi:memory, on_state: 'on' }
+  - { type: entity, entity: sensor.gpu, icon: mdi:expansion-card, on_state: 'on' }
+```
+
+`entities_inner` is only read when `entities_two_columns: true`.
+
+### Conditional Visibility
+
+```yaml
+entities:
+  # Always visible
+  - type: entity
+    entity: light.ceiling
+    icon: mdi:ceiling-light
+    on_state: 'on'
+
+  # Only visible in winter (Oct-Mar)
+  - type: entity
+    title: 'Heating (Winter)'
+    entity: climate.living_room
+    icon: mdi:thermostat
+    use_multi_state: true
+    visibility_condition: >
+      {{ now().month >= 10 or now().month <= 3 }}
+
+  # Only visible in summer (Apr-Sep)
+  - type: entity
+    title: 'AC (Summer)'
+    entity: climate.ac
+    icon: mdi:air-conditioner
+    on_state: 'cool'
+    visibility_condition: >
+      {{ now().month >= 4 and now().month <= 9 }}
+
+  # Only visible when someone is home
+  - type: entity
+    entity: binary_sensor.motion
+    icon: mdi:motion-sensor
+    on_state: 'on'
+    visibility_condition: >
+      {{ is_state('person.john', 'home') }}
 ```
 
 ### Multi-State Entities
@@ -345,6 +504,29 @@ Available presets for `card_template`, `template_on`, `template_off`, and mode-s
 
 Templates use CSS variables (`--color-*`) which can be customized by themes like UI Lovelace Minimalist.
 
+### Template Variables
+
+Every Jinja2 template gets these variables in addition to the standard Home Assistant ones:
+
+| Variable | Available in                             | Value                       |
+| :------- | :--------------------------------------- | :-------------------------- |
+| `config` | all templates                            | The full card configuration |
+| `user`   | all templates                            | Name of the logged-in user  |
+| `entity` | templates on an entity of `type: entity` | That item's `entity` ID     |
+
+```yaml
+entities:
+  # `entity` refers to light.ceiling
+  - type: entity
+    entity: light.ceiling
+    icon: mdi:ceiling-light
+    on_state: 'on'
+    color_on: >
+      {{ iif(is_state(entity, 'on'), 'green', 'blue') }}
+```
+
+Templates are rendered in strict mode: using an undefined variable makes the template fail and logs an error in Home Assistant. Items of `type: template` have no `entity` of their own — reference the entity ID directly there.
+
 ---
 
 ## Examples
@@ -420,6 +602,19 @@ secondary: >
 
 ## Layout & Theming
 
+### Compact Layout
+
+The card is 4 grid rows tall by default. `compact: true` shrinks the room icon, the background circle, the state indicators and the card height so it occupies 3 rows in sections view:
+
+```yaml
+type: custom:room-card-minimalist
+name: Living Room
+icon: mdi:sofa
+compact: true
+```
+
+All other options behave the same. Entity indicators still show up to 4 per column.
+
 ### Layout Tips
 
 Due to the fixed card size, use stacks for better alignment:
@@ -471,8 +666,8 @@ Add the dev resource in HA: `http://localhost:8080/room-card-minimalist.js` (Jav
 <!-- Badges -->
 
 [homeassistant]: https://img.shields.io/badge/home%20assistant-%2341BDF5.svg?style=flat-square&logo=home-assistant&logoColor=white
-[hacs-url]: https://github.com/hacs/integration
-[hacs-badge]: https://img.shields.io/badge/hacs-default-orange.svg?style=flat-square
+[marketplace-url]: https://my.home-assistant.io/redirect/hacs_repository/?owner=unbekannt3&repository=room-card-minimalist&category=plugin
+[marketplace-badge]: https://img.shields.io/badge/marketplace-dashboard-orange.svg?style=flat-square
 [release-badge]: https://img.shields.io/github/v/release/unbekannt3/room-card-minimalist?style=flat-square
 [prerelease-badge]: https://img.shields.io/github/v/release/unbekannt3/room-card-minimalist?include_prereleases&style=flat-square&label=prerelease
 [downloads-badge]: https://img.shields.io/github/downloads/unbekannt3/room-card-minimalist/total?style=flat-square
@@ -482,6 +677,5 @@ Add the dev resource in HA: `http://localhost:8080/room-card-minimalist.js` (Jav
 <!-- References -->
 
 [home-assistant]: https://www.home-assistant.io/
-[hacs]: https://hacs.xyz
 [release-url]: https://github.com/unbekannt3/room-card-minimalist/releases
 [license-url]: https://github.com/unbekannt3/room-card-minimalist/blob/main/LICENSE

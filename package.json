@@ -1,10 +1,11 @@
 {
 	"name": "room-card-minimalist",
-	"version": "1.4.3",
+	"version": "1.5.0-beta.8",
 	"description": "UI-Lovelace-Minimalist styled room overview card",
 	"main": "src",
 	"scripts": {
 		"build": "npx webpack --mode production --output-filename room-card-minimalist.js",
+		"package": "npm run build && cd dist && zip -j -q room-card-minimalist.zip room-card-minimalist.js",
 		"build:dev": "npx webpack --mode development --output-filename room-card-minimalist.js",
 		"build:stats": "npx webpack --mode production --output-filename room-card-minimalist.js --json stats",
 		"build:analyze": "npm run build:stats && npx webpack-bundle-analyzer stats",
@@ -24,29 +25,25 @@
 	"author": "",
 	"license": "MIT",
 	"devDependencies": {
-		"@babel/core": "^7.29.0",
-		"@babel/preset-env": "^7.29.0",
-		"@commitlint/cli": "^20.4.3",
-		"@commitlint/config-conventional": "^20.4.3",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
 		"@semantic-release/changelog": "^6.0.3",
 		"@semantic-release/commit-analyzer": "^13.0.1",
 		"@semantic-release/git": "^10.0.1",
-		"@semantic-release/github": "^12.0.6",
-		"@semantic-release/release-notes-generator": "^14.1.0",
-		"@types/node": "^25.4.0",
-		"babel-loader": "^10.1.1",
-		"babel-plugin-template-html-minifier": "^4.1.0",
+		"@semantic-release/github": "^12.0.11",
+		"@semantic-release/release-notes-generator": "^14.1.1",
+		"@types/node": "^25.9.12",
+		"conventional-changelog-conventionalcommits": "^9.3.1",
+		"esbuild-loader": "^4.5.0",
 		"husky": "^9.1.7",
-		"prettier": "^3.8.1",
-		"semantic-release": "^25.0.3",
-		"terser-webpack-plugin": "^5.4.0",
-		"ts-loader": "^9.5.0",
-		"typescript": "^5.8.0",
-		"webpack": "^5.105.4",
-		"webpack-cli": "^6.0.1",
-		"webpack-dev-server": "^5.2.3"
+		"prettier": "^3.10.2",
+		"semantic-release": "^25.0.9",
+		"typescript": "^7.0.2",
+		"webpack": "^5.113.0",
+		"webpack-cli": "^7.3.1",
+		"webpack-dev-server": "^6.1.0"
 	},
 	"dependencies": {
-		"lit": "^3.3.2"
+		"lit": "^3.3.3"
 	}
 }

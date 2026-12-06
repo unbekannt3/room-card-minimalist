@@ -39,6 +39,17 @@ export const cardStyles = css`
 		box-shadow: var(--material-shadow-elevation-4);
 	}
 
+	/* Compact layout - card fits a 3 row grid slot instead of 4 */
+	:host([compact]) {
+		/* Icon and circle stay large so the circle still runs out of the
+		   bottom-left corner like in the default layout */
+		--icon-size: 64px;
+		--icon-background-size: 150px;
+		--state-item-size: 34px;
+		--state-icon-size: 1.4rem;
+		height: 180px;
+	}
+
 	ha-card {
 		border-radius: inherit;
 		background: var(--card-background-color);
@@ -49,6 +60,35 @@ export const cardStyles = css`
 		width: 100%;
 		height: 100%;
 		box-shadow: none;
+		transition: box-shadow 0.3s ease-in-out;
+	}
+
+	ha-card.glow {
+		--glow-intensity: 2;
+		box-shadow:
+			0 0 calc(6px * var(--glow-intensity)) calc(1px * var(--glow-intensity))
+				var(--glow-color, var(--state-active-color, #ffc107)),
+			0 0 calc(2px * var(--glow-intensity)) 0
+				var(--glow-color, var(--state-active-color, #ffc107)) !important;
+		animation: room-card-glow-pulse 2.4s ease-in-out infinite;
+	}
+
+	@keyframes room-card-glow-pulse {
+		0%,
+		100% {
+			box-shadow:
+				0 0 calc(4px * var(--glow-intensity)) calc(0.5px * var(--glow-intensity))
+					var(--glow-color, var(--state-active-color, #ffc107)),
+				0 0 calc(1.5px * var(--glow-intensity)) 0
+					var(--glow-color, var(--state-active-color, #ffc107)) !important;
+		}
+		50% {
+			box-shadow:
+				0 0 calc(9px * var(--glow-intensity)) calc(1.5px * var(--glow-intensity))
+					var(--glow-color, var(--state-active-color, #ffc107)),
+				0 0 calc(3px * var(--glow-intensity)) calc(0.5px * var(--glow-intensity))
+					var(--glow-color, var(--state-active-color, #ffc107)) !important;
+		}
 	}
 
 	ha-card.clickable:hover {
@@ -70,6 +110,11 @@ export const cardStyles = css`
 		overflow: visible;
 	}
 
+	:host([compact]) .container {
+		padding: 16px 8px 16px 16px;
+		height: 148px;
+	}
+
 	.content-main {
 		display: flex;
 		flex-direction: column;
@@ -84,7 +129,8 @@ export const cardStyles = css`
 		flex-direction: column;
 		justify-content: flex-start;
 		min-width: 0;
-		align-self: flex-start;
+		max-width: 100%;
+		align-self: stretch;
 	}
 
 	.icon-container {
@@ -125,6 +171,13 @@ export const cardStyles = css`
 		top: -45px !important;
 	}
 
+	:host([compact]) .icon-background-square {
+		width: 112px !important;
+		height: 112px !important;
+		left: -13px !important;
+		top: -36px !important;
+	}
+
 	.icon {
 		position: relative;
 		z-index: 2;
@@ -154,6 +207,14 @@ export const cardStyles = css`
 		overflow: hidden;
 		white-space: nowrap;
 		margin-bottom: 6px;
+	}
+
+	/* Bottom-aligned states leave the top of the state column empty, so the
+	   name extends over it (state columns are 8px apart) */
+	.primary.primary-wide {
+		margin-right: calc(
+			-1 * (var(--state-columns) * var(--state-item-size) + (var(--state-columns) - 1) * 8px)
+		);
 	}
 
 	.secondary {
@@ -198,6 +259,7 @@ export const cardStyles = css`
 		display: flex;
 		align-items: center;
 		flex-shrink: 0;
+		gap: 8px;
 	}
 
 	.states {
@@ -212,6 +274,21 @@ export const cardStyles = css`
 
 	.states-reverse {
 		justify-content: flex-end;
+		padding-top: 0;
+		padding-bottom: 20px;
+	}
+
+	/* 4 compact items (4 x 34px + 3 x 8px = 160px) leave 10px above and below.
+	   The padding is set here explicitly so the mobile media query below,
+	   which resets it to 0, does not push the first item against the card edge */
+	:host([compact]) .states {
+		height: 180px;
+		gap: 8px;
+		padding-top: 20px;
+		padding-bottom: 0;
+	}
+
+	:host([compact]) .states-reverse {
 		padding-top: 0;
 		padding-bottom: 20px;
 	}
@@ -327,6 +404,24 @@ export const cardStyles = css`
 			height: 115px !important;
 			top: -45px !important;
 			left: -13px !important;
+		}
+
+		/* Compact stays a notch smaller than the mobile default */
+		:host([compact]) {
+			--icon-size: 56px;
+			--icon-background-size: 132px;
+		}
+
+		:host([compact]) .container {
+			padding: 12px 6px 12px 12px;
+			height: 156px;
+		}
+
+		:host([compact]) .icon-background-square {
+			width: 100px !important;
+			height: 100px !important;
+			left: -12px !important;
+			top: -36px !important;
 		}
 	}
 `;

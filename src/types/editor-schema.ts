@@ -8,15 +8,7 @@ export interface TextSelector {
 	text: {
 		multiline?: boolean;
 		type?:
-			| 'text'
-			| 'password'
-			| 'email'
-			| 'url'
-			| 'number'
-			| 'search'
-			| 'tel'
-			| 'date'
-			| 'time';
+			'text' | 'password' | 'email' | 'url' | 'number' | 'search' | 'tel' | 'date' | 'time';
 		suffix?: string;
 		autocomplete?: string;
 	};

@@ -1,3 +1,9 @@
+## [1.5.0-beta.8](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.7...v1.5.0-beta.8) (2026-12-06)
+
+### Other
+
+* point installation to the Marketplace, hide GitHub-only sections there ([e66ec2e](https://github.com/unbekannt3/room-card-minimalist/commit/e66ec2ede091d4f5391f38293a872b13958965c7))
+
 ## [1.5.0-beta.7](https://github.com/unbekannt3/room-card-minimalist/compare/v1.5.0-beta.6...v1.5.0-beta.7) (2026-12-06)
 
 ### Bug Fixes
